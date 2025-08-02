@@ -1,29 +1,22 @@
 package Tests;
 
 import Pages.HomePage;
-import Pages.SearchResults;
 import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-public class HomePageTest extends TestBase
-{  String CheckInMonth = "October 2025";
-    String CheckOutMonth ="October 2025";
-    String StartDateVale= "1";
-    String EndDateVale= "15";
-    String LocationText= "Alexandria";
+public class HomePageTest extends TestBase {
+    String checkInMonth = "October 2025";
+    String checkOutMonth = "October 2025";
+    String startDateValue = "1";
+    String endDateValue = "15";
+    String locationText = "Alexandria";
 
-    HomePage HomeObject;
-    SearchResults Search;
+    HomePage homePage;
 
     @Test
-    public void userCanSearchSuccessfully()
-    {
-
-        HomeObject= new HomePage(driver);
-        HomeObject.wholeSearchFunc(CheckInMonth,CheckOutMonth,StartDateVale,EndDateVale, LocationText );
-
-
+    public void userCanSearchSuccessfully() {
+        homePage = new HomePage(driver);
+        homePage.performHotelSearch(checkInMonth, startDateValue, checkOutMonth, endDateValue, locationText);
     }
-
 }

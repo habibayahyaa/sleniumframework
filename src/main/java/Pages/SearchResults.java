@@ -3,8 +3,6 @@ package Pages;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 
 import java.time.Duration;
 
@@ -15,46 +13,23 @@ public class SearchResults extends PageBase {
     }
 
     @FindBy(xpath = "//*[@alt='Tolip Hotel Alexandria']")
-    WebElement TolipImage;
+    WebElement tolipHotelImage;
 
     @FindBy(xpath = "//a[contains(@href, 'royal-tulip-alexandria') and contains(@data-testid, 'availability')]")
-    WebElement SeeAvailBtn;
+    WebElement seeAvailabilityButton;
 
-
-    @FindBy(xpath = "//button[@aria-label='Dismiss sign in information.']")
-    WebElement ClosePopUp;
-
-
-
-
-
-
-   // }
-    public void SearchForTuplip ()
-    {
-
+    public void searchForTolipHotel() {
         JavascriptExecutor jse = (JavascriptExecutor) driver;
-        jse.executeScript("arguments[0].scrollIntoView(true);", TolipImage);
+        jse.executeScript("arguments[0].scrollIntoView(true);", tolipHotelImage);
 
-// Handle the sign-in popup if it appears
-       super.ClosePopUp();
+        super.closePopup();
 
-// Wait for See Availability button to be clickable
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
-        wait.until(ExpectedConditions.elementToBeClickable(SeeAvailBtn));
+        wait.until(ExpectedConditions.elementToBeClickable(seeAvailabilityButton));
 
-// Option 1: Try normal click
         try {
-            SeeAvailBtn.click();
+            seeAvailabilityButton.click();
         } catch (ElementClickInterceptedException e) {
-            System.out.println("Element not clickable, using JavaScript click as fallback.");
-            // Option 2: Use JavaScript click as a fallback
-            jse.executeScript("arguments[0].click();", SeeAvailBtn);
+            jse.executeScript("arguments[0].click();", seeAvailabilityButton);
         }
-
-
-
     }
-
-
 }

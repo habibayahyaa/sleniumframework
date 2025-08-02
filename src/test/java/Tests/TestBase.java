@@ -10,23 +10,21 @@ import java.time.Duration;
 
 public class TestBase {
 
-
     protected WebDriver driver;
 
-@BeforeSuite
-    public void StartDriver(){
-    WebDriverManager.chromedriver().setup();
-    driver = new ChromeDriver();
-    driver.manage().window().maximize();
+    @BeforeSuite
+    public void startDriver() {
+        WebDriverManager.chromedriver().setup();
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.booking.com/");
+    }
 
-    driver.get("https://www.booking.com/");
-
-}
-
-//@AfterSuite
- //   public void Stopdriver()
-//{
-  //  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-   // driver.quit();
-//}
+    /*
+    @AfterSuite
+    public void stopDriver() {
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+        driver.quit();
+    }
+    */
 }

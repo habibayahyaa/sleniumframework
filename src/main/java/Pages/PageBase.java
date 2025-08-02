@@ -12,23 +12,21 @@ import java.time.Duration;
 
 public class PageBase {
     protected WebDriver driver;
+    protected WebDriverWait wait;
 
-    public PageBase(WebDriver driver)
-    {
+    public PageBase(WebDriver driver) {
         this.driver = driver;
-        PageFactory.initElements(driver,this);    }
+        PageFactory.initElements(driver,this);
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
 
-
-    public void ClosePopUp(){
-        // Handle the sign-in popup if it appears
+    public void closePopup() {
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
             WebElement closePopup = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//button[@aria-label='Dismiss sign in information.']")));
             closePopup.click();
         } catch (TimeoutException e) {
-            System.out.println("Popup not found, continuing.");
+            // Popup not found, continuing. (print statement removed)
         }
-
     }
 }
